@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Centre — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="container">
+      <div class="page-top-bar">
+        <div>
+          <h1 class="page-title" data-i18n="safety_title">Safety Centre</h1>
+          <p class="page-subtitle">Manage trusted contacts, share trip status, and test SOS demonstration alerts.</p>
+        </div>
+      </div>
+
+      <section class="sos-banner">
+        <div>
+          <h2 style="font-size:20px;color:#8E2320;margin-bottom:4px;">SOS Demonstration Alert</h2>
+          <p style="font-size:14px;color:#7B2A28;">
+            <strong>Important:</strong> This SOS demonstration button is simulated for project testing and does <strong>not</strong> contact police or emergency services.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="sosDemoBtn" class="btn btn-danger" data-i18n="safety_sos">SOS Demo Alert</button>
+          <button type="button" id="shareTripBtn" class="btn btn-secondary" data-i18n="safety_share_trip">Share Trip Details</button>
+          <button type="button" id="copyTripBtn" class="btn btn-secondary">Copy Trip Details</button>
+        </div>
+      </section>
+
+      <div id="sosDemoStatus" class="alert alert-warning hidden"></div>
+      <div id="safetyAlert" class="alert hidden"></div>
+
+      <div class="dashboard-grid">
+        <section class="card">
+          <h2 style="font-size:19px;margin-bottom:14px;">Trusted Contacts</h2>
+          <form id="contactForm" style="margin-bottom:20px;">
+            <div class="form-group">
+              <label for="contactName" class="form-label">Contact Name</label>
+              <input type="text" id="contactName" class="form-control" placeholder="e.g. Priya Rao" required>
+            </div>
+            <div class="form-group">
+              <label for="contactPhone" class="form-label">Indian Mobile Number</label>
+              <input type="tel" id="contactPhone" class="form-control" placeholder="10-digit mobile number" required>
+            </div>
+            <div class="form-group">
+              <label for="contactRelation" class="form-label">Relationship</label>
+              <input type="text" id="contactRelation" class="form-control" placeholder="e.g. Parent, Sibling, Friend" required>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="submit" id="saveContactBtn" class="btn btn-primary">Add Trusted Contact</button>
+              <button type="button" id="cancelEditContactBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div id="trustedContactsList"></div>
+        </section>
+
+        <section class="card">
+          <h2 style="font-size:19px;margin-bottom:14px;">Rider Safety Guidelines</h2>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:14px;color:var(--text-muted);">
+            <div>
+              <strong style="color:var(--text);">1. Verify Vehicle Registration</strong>
+              <p>Always verify the vehicle registration number and driver name shown in your WAYON booking confirmation before boarding.</p>
+            </div>
+            <div>
+              <strong style="color:var(--text);">2. Share Trip Status</strong>
+              <p>Use the Share Trip Details button to send your booking code, route, and vehicle details to your trusted contacts.</p>
+            </div>
+            <div>
+              <strong style="color:var(--text);">3. Transparent Payments</strong>
+              <p>Only pay the fare displayed on your WAYON booking screen. All receipts remain stored in your Ride History.</p>
+            </div>
+            <div>
+              <strong style="color:var(--text);">4. Real Emergency Assistance</strong>
+              <p>In a real emergency in India, always dial <strong>112</strong> directly from your phone dialer.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/safety.js"></script>
+</body>
+</html>

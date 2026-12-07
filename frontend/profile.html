@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="container">
+      <div class="page-top-bar">
+        <div>
+          <h1 class="page-title" data-i18n="profile_title">Profile &amp; Settings</h1>
+          <p class="page-subtitle">Manage your WAYON account details, security, language, and notifications.</p>
+        </div>
+        <button type="button" id="profileLogoutBtn" class="btn btn-danger-outline" data-i18n="nav_logout">Log Out</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="card">
+          <h2 style="font-size:19px;margin-bottom:6px;">Account Information</h2>
+          <p class="form-hint" style="margin-bottom:16px;">Member since: <strong id="profCreatedAt">—</strong></p>
+          <div id="profileAlert" class="alert hidden"></div>
+          <form id="profileForm">
+            <div class="form-group">
+              <label for="profFullName" class="form-label">Full Name</label>
+              <input type="text" id="profFullName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="profEmail" class="form-label">Email Address</label>
+              <input type="email" id="profEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="profMobile" class="form-label">Indian Mobile Number</label>
+              <input type="tel" id="profMobile" class="form-control" required>
+            </div>
+            <button type="submit" id="saveProfileBtn" class="btn btn-primary" data-i18n="profile_save">Save Changes</button>
+          </form>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <section class="card">
+            <h2 style="font-size:19px;margin-bottom:14px;">Change Password</h2>
+            <div id="passwordAlert" class="alert hidden"></div>
+            <form id="passwordForm">
+              <div class="form-group">
+                <label for="curPassword" class="form-label">Current Password</label>
+                <input type="password" id="curPassword" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="newPassword" class="form-label">New Password</label>
+                <input type="password" id="newPassword" class="form-control" required>
+                <span class="form-hint">Min 8 chars with uppercase, lowercase, number, and symbol.</span>
+              </div>
+              <div class="form-group">
+                <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmNewPassword" class="form-control" required>
+              </div>
+              <button type="submit" id="savePasswordBtn" class="btn btn-secondary" data-i18n="profile_change_pw">Update Password</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2 style="font-size:19px;margin-bottom:14px;">Language &amp; Preferences</h2>
+            <div id="prefAlert" class="alert hidden"></div>
+            <form id="preferencesForm">
+              <div class="form-group">
+                <label for="prefLanguage" class="form-label">Interface Language</label>
+                <select id="prefLanguage" class="form-control">
+                  <option value="en">English</option>
+                  <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+                  <input type="checkbox" id="prefRideNotif"> Receive ride status notifications
+                </label>
+              </div>
+              <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+                  <input type="checkbox" id="prefPromoNotif"> Receive promotional offers
+                </label>
+              </div>
+              <button type="submit" class="btn btn-soft">Save Preferences</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

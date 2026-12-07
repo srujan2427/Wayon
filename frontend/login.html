@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-showcase">
+      <div class="auth-showcase-inner">
+        <span class="badge badge-orange" style="margin-bottom:14px;">WAYON · Move your way.</span>
+        <h2 style="font-size:32px;font-weight:800;margin-bottom:12px;">Welcome back to effortless Bengaluru travel.</h2>
+        <p style="color:var(--text-muted);">Sign in with your registered email address or 10-digit Indian mobile number to book rides, manage your wallet, and view trip receipts.</p>
+        <ul class="auth-feature-list">
+          <li>
+            <span class="auth-feature-icon"><i data-lucide="shield"></i></span>
+            <span>BCrypt-secured accounts with server-validated sessions</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon"><i data-lucide="map"></i></span>
+            <span>All 10+ major Bengaluru corridors &amp; airport routes</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon"><i data-lucide="wallet"></i></span>
+            <span>Instant simulated wallet top-ups &amp; promo codes</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <h1 class="auth-title">Log in to WAYON</h1>
+        <p class="auth-subtitle">Enter your email or mobile number and password.</p>
+
+        <div id="authAlert" class="alert hidden"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="identifier" class="form-label">Email or Mobile Number</label>
+            <div class="input-with-icon">
+              <i data-lucide="user" class="input-icon"></i>
+              <input type="text" id="identifier" class="form-control" placeholder="name@example.com or 9876543210" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-with-icon">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">Log In</button>
+        </form>
+
+        <p class="auth-footer-note">
+          New to WAYON? <a href="register.html">Create a free account</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    window.WayonAuth.initLoginPage();
+  </script>
+</body>
+</html>

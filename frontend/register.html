@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-showcase">
+      <div class="auth-showcase-inner">
+        <span class="badge badge-orange" style="margin-bottom:14px;">Get Started · Move your way.</span>
+        <h2 style="font-size:32px;font-weight:800;margin-bottom:12px;">Join WAYON in less than a minute.</h2>
+        <p style="color:var(--text-muted);">Create your passenger account to access transparent fare estimation, all 7 cab categories, wallet management, and safety tools.</p>
+        <ul class="auth-feature-list">
+          <li>
+            <span class="auth-feature-icon"><i data-lucide="gift"></i></span>
+            <span>50 welcome reward points credited automatically</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon"><i data-lucide="tag"></i></span>
+            <span>Unlock FIRST20 (20% off) and WAYON10 promo codes</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon"><i data-lucide="check-circle"></i></span>
+            <span>Persistent ride history &amp; downloadable receipts</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <h1 class="auth-title">Create WAYON account</h1>
+        <p class="auth-subtitle">Fill in your details below to register.</p>
+
+        <div id="authAlert" class="alert hidden"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control" placeholder="e.g. Aarav Sharma" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="mobileNumber" class="form-label">Indian Mobile Number</label>
+            <input type="tel" id="mobileNumber" class="form-control" placeholder="10-digit number (e.g. 9876543210)" required>
+            <span class="form-hint">Must be a 10-digit number starting with 6, 7, 8, or 9.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Min 8 chars, upper, lower, digit, symbol" required autocomplete="new-password">
+            <div class="password-strength-bar"><div id="pwStrengthFill" class="password-strength-fill"></div></div>
+            <span id="pwStrengthLabel" class="form-hint">Use uppercase, lowercase, number, and special symbol.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required autocomplete="new-password">
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">Create WAYON Account</button>
+        </form>
+
+        <p class="auth-footer-note">
+          Already have an account? <a href="login.html">Log In</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    window.WayonAuth.initRegisterPage();
+  </script>
+</body>
+</html>

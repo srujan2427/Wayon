@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAYON — Move your way. | Smart Cab Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+        <span class="brand-tagline-pill">Move your way.</span>
+      </a>
+      <nav id="navLinks" class="nav-links" aria-label="Primary navigation"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-orange" style="margin-bottom:16px;" data-i18n="hero_badge">Bengaluru Smart Mobility · Move Your Way</span>
+          <h1 class="hero-title">
+            <span data-i18n="hero_title_1">Everyday rides, </span><span data-i18n="hero_title_accent">transparently priced</span><span data-i18n="hero_title_2"> and built for comfort.</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Book Bike, Auto, Mini, Sedan, SUV, XL, or Prime cabs across Bengaluru with upfront fare breakdowns, verified demo dispatch, and seamless wallet management.
+          </p>
+          <div class="hero-cta-row">
+            <a href="booking.html" class="btn btn-primary btn-lg" data-i18n="cta_book_ride">Book a Ride</a>
+            <a href="#services" class="btn btn-secondary btn-lg" data-i18n="cta_explore_fleet">Explore Categories</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val">7 Categories</div>
+              <div class="hero-metric-lbl">Bike to Prime &amp; XL</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">Upfront Fare</div>
+              <div class="hero-metric-lbl">Itemized &amp; consistent pricing</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">EN / ಕನ್ನಡ</div>
+              <div class="hero-metric-lbl">Bilingual passenger interface</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-cab.svg" alt="WAYON Cab Booking Preview across Bengaluru">
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / About -->
+    <section id="about" class="landing-section landing-section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">How WAYON Works</div>
+            <h2 class="section-title">From pickup to receipt in three clear steps</h2>
+            <p class="section-subtitle">Designed for clarity, accountability, and zero hidden charges across every daily commute.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box"><i data-lucide="map-pin"></i></div>
+            <h3 style="font-size:18px;margin-bottom:8px;">1. Choose Route &amp; Category</h3>
+            <p style="color:var(--text-muted);font-size:14px;">Search Bengaluru hubs, pin on the map, or enter locations manually. Compare all 7 cab categories with instant distance and ETA.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><i data-lucide="receipt"></i></div>
+            <h3 style="font-size:18px;margin-bottom:8px;">2. Review Itemized Fare</h3>
+            <p style="color:var(--text-muted);font-size:14px;">See base fare, distance charge, platform fee, GST, and promo discounts calculated on our server before you confirm.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><i data-lucide="navigation"></i></div>
+            <h3 style="font-size:18px;margin-bottom:8px;">3. Track, Pay &amp; Download Receipt</h3>
+            <p style="color:var(--text-muted);font-size:14px;">Follow simulated ride progress, pay via Demo UPI, WAYON Wallet, or Cash, and download a receipt anytime from My Rides.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicle Categories -->
+    <section id="services" class="landing-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Fleet Categories</div>
+            <h2 class="section-title">Seven rides tailored for every Bengaluru journey</h2>
+            <p class="section-subtitle">Whether navigating peak traffic on a Bike or catching an airport flight in an XL, pick the ride that fits.</p>
+          </div>
+          <a href="booking.html" class="btn btn-soft">Estimate Your Fare</a>
+        </div>
+        <div id="landingFleetGrid" class="fleet-showcase-grid"></div>
+      </div>
+    </section>
+
+    <!-- Safety & Benefits -->
+    <section class="landing-section landing-section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Built With Care</div>
+            <h2 class="section-title">Safety tools &amp; everyday commuter benefits</h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card card-compact">
+            <div class="icon-box"><i data-lucide="shield-check"></i></div>
+            <h4 style="font-size:16px;margin-bottom:6px;">Trusted Contacts</h4>
+            <p class="form-hint">Save up to 5 family or friend contacts and share trip details in one tap from the Safety Centre.</p>
+          </div>
+          <div class="card card-compact">
+            <div class="icon-box"><i data-lucide="wallet"></i></div>
+            <h4 style="font-size:16px;margin-bottom:6px;">Atomic Wallet &amp; Refunds</h4>
+            <p class="form-hint">Consistent ledger-backed wallet balances with instant refunds on eligible cancelled rides.</p>
+          </div>
+          <div class="card card-compact">
+            <div class="icon-box"><i data-lucide="tag"></i></div>
+            <h4 style="font-size:16px;margin-bottom:6px;">Verified Promo Codes</h4>
+            <p class="form-hint">Use codes like WAYON10, FIRST20, and RIDE50 validated strictly on the backend.</p>
+          </div>
+          <div class="card card-compact">
+            <div class="icon-box"><i data-lucide="alert-triangle"></i></div>
+            <h4 style="font-size:16px;margin-bottom:6px;">SOS Demonstration</h4>
+            <p class="form-hint">Dedicated safety simulation panel demonstrating emergency trip alerts without false 112 calls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Customer Testimonials -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Demo Commuter Stories</div>
+            <h2 class="section-title">What riders appreciate about WAYON</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <p style="font-size:14.5px;margin-bottom:14px;">"Seeing the exact base fare, distance calculation, and tax before booking makes my daily Indiranagar to MG Road commute stress-free."</p>
+            <div style="font-weight:700;font-size:14px;">Ananya Kulkarni</div>
+            <div class="form-hint">Demo Commuter · Indiranagar</div>
+          </div>
+          <div class="card">
+            <p style="font-size:14.5px;margin-bottom:14px;">"Having both English and Kannada labels plus instant wallet refunds on cancelled trips feels thoughtful and dependable."</p>
+            <div style="font-weight:700;font-size:14px;">Karthik Hegde</div>
+            <div class="form-hint">Demo Commuter · Jayanagar</div>
+          </div>
+          <div class="card">
+            <p style="font-size:14.5px;margin-bottom:14px;">"The 7 categories from Bike to XL make it simple to pick a solo quick ride or an airport MPV for the whole family."</p>
+            <div style="font-weight:700;font-size:14px;">Meera Nair</div>
+            <div class="form-hint">Demo Commuter · Whitefield</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo" style="margin-bottom:12px;">
+          <p class="form-hint" style="max-width:290px;">WAYON – A Smart Cab Booking and Ride Management System built for transparent urban mobility. Move your way.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links">
+            <li><a href="booking.html">Book a Ride</a></li>
+            <li><a href="dashboard.html">Passenger Dashboard</a></li>
+            <li><a href="rides.html">Ride History</a></li>
+            <li><a href="wallet.html">Wallet &amp; Promos</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Safety &amp; Account</div>
+          <ul class="footer-links">
+            <li><a href="safety.html">Safety Centre</a></li>
+            <li><a href="profile.html">Profile &amp; Settings</a></li>
+            <li><a href="login.html">Log In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact (Demo)</div>
+          <ul class="footer-links">
+            <li>support@wayon-demo.in</li>
+            <li>Bengaluru, Karnataka</li>
+            <li>Academic Demonstration Project</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 WAYON Mobility System. Software Development Fundamentals Project.</span>
+        <span>Demo Dispatch &amp; Simulated Payments</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function initLanding() {
+      window.WayonAuth.initHeader('index');
+      const grid = document.getElementById('landingFleetGrid');
+      const fallbackCategories = [
+        { code: 'BIKE', displayName: 'Bike', capacity: 1, etaMinutes: 3, baseFare: 20, perKmRate: 7, description: 'Quick two-wheeler rides for solo city commutes' },
+        { code: 'AUTO', displayName: 'Auto', capacity: 3, etaMinutes: 4, baseFare: 30, perKmRate: 11, description: 'Convenient three-wheeler rickshaw for short hops' },
+        { code: 'MINI', displayName: 'Mini', capacity: 4, etaMinutes: 4, baseFare: 45, perKmRate: 13.5, description: 'Compact AC hatchback ideal for daily city travel' },
+        { code: 'SEDAN', displayName: 'Sedan', capacity: 4, etaMinutes: 5, baseFare: 60, perKmRate: 16, description: 'Comfortable mid-size sedan with generous boot space' },
+        { code: 'SUV', displayName: 'SUV', capacity: 6, etaMinutes: 6, baseFare: 85, perKmRate: 20, description: 'Spacious SUV built for groups and highway comfort' },
+        { code: 'XL', displayName: 'XL', capacity: 7, etaMinutes: 7, baseFare: 100, perKmRate: 22.5, description: 'Extra-large MPV for family trips and airport luggage' },
+        { code: 'PRIME', displayName: 'Prime', capacity: 4, etaMinutes: 5, baseFare: 120, perKmRate: 26, description: 'Executive business sedan with top-rated chauffeurs' }
+      ];
+
+      let cats = fallbackCategories;
+      try {
+        const res = await window.WayonApi.request('/categories', { auth: false });
+        if (Array.isArray(res) && res.length > 0) cats = res;
+      } catch {
+        // Use fallback reference list if backend is waking up
+      }
+
+      const esc = window.WayonUI.escapeHtml;
+      grid.innerHTML = cats.map(c => `
+        <div class="fleet-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <img src="${window.WayonUI.vehicleSvgPath(c.code)}" alt="${esc(c.displayName)}">
+            <span class="badge badge-orange">${esc(c.capacity)} seats</span>
+          </div>
+          <div>
+            <h3 style="font-size:18px;">${esc(c.displayName)}</h3>
+            <p class="form-hint" style="margin-top:4px;">${esc(c.description)}</p>
+          </div>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:13px;">
+            <span>Base Rs ${Number(c.baseFare).toFixed(0)}</span>
+            <strong>Rs ${Number(c.perKmRate).toFixed(1)}/km</strong>
+          </div>
+        </div>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>

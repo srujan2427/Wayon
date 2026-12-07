@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Rides — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="container">
+      <div class="page-top-bar">
+        <div>
+          <h1 class="page-title" data-i18n="rides_title">My Rides</h1>
+          <p class="page-subtitle">Search, filter, cancel eligible rides, and download receipts.</p>
+        </div>
+        <a href="booking.html" class="btn btn-primary"><i data-lucide="plus"></i> <span data-i18n="nav_book">Book Ride</span></a>
+      </div>
+
+      <div id="ridesAlert" class="alert hidden"></div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-status="ALL" data-i18n="rides_all">All</button>
+          <button type="button" class="filter-tab" data-status="UPCOMING" data-i18n="rides_upcoming">Upcoming</button>
+          <button type="button" class="filter-tab" data-status="ONGOING" data-i18n="rides_ongoing">Ongoing</button>
+          <button type="button" class="filter-tab" data-status="COMPLETED" data-i18n="rides_completed">Completed</button>
+          <button type="button" class="filter-tab" data-status="CANCELLED" data-i18n="rides_cancelled">Cancelled</button>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="search" id="rideSearchInput" class="form-control" style="width:230px;" placeholder="Search code, location, driver">
+          <select id="rideSortSelect" class="form-control" style="width:155px;" aria-label="Sort rides by date">
+            <option value="desc">Newest first</option>
+            <option value="asc">Oldest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ridesList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+  </main>
+
+  <!-- Ride Details Modal -->
+  <div id="rideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:18px;">Ride Details</h2>
+        <button type="button" id="closeRideModalBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div id="rideModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancelModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:18px;">Cancel Ride Confirmation</h2>
+        <button type="button" id="closeCancelModalBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">
+        Are you sure you want to cancel this ride? If paid via WAYON Wallet, the full amount will be refunded automatically.
+      </p>
+      <div class="form-group">
+        <label for="cancelReasonInput" class="form-label">Reason (optional)</label>
+        <input type="text" id="cancelReasonInput" class="form-control" placeholder="e.g. Change of plans">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" id="confirmCancelBtn" class="btn btn-danger">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/rides.js"></script>
+</body>
+</html>

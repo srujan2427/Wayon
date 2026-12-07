@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Ride — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="container">
+      <div class="page-top-bar">
+        <div>
+          <h1 class="page-title" data-i18n="book_title">Book Your Ride</h1>
+          <p class="page-subtitle">Demonstration dispatch across Bengaluru · Consistent server-verified fares</p>
+        </div>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Left Panel: Booking Wizard OR Active Tracking -->
+        <div class="booking-panel">
+          <div id="bookingFormPanel" class="booking-panel">
+            <div id="bookingAlert" class="alert hidden"></div>
+
+            <!-- Step 1: Locations -->
+            <section class="card card-compact">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h2 style="font-size:17px;" data-i18n="book_step_route">1. Route &amp; Locations</h2>
+                <button type="button" id="useGpsBtn" class="btn btn-soft btn-sm"><i data-lucide="crosshair"></i> <span data-i18n="book_use_gps">Use My Location</span></button>
+              </div>
+
+              <div class="form-group location-picker-wrap">
+                <label for="pickupInput" class="form-label" data-i18n="book_pickup">Pickup Location</label>
+                <input type="text" id="pickupInput" class="form-control" placeholder="Search Bengaluru area or type custom place" autocomplete="off">
+                <div id="pickupDropdown" class="suggestions-dropdown hidden"></div>
+              </div>
+
+              <div class="swap-row">
+                <button type="button" id="swapLocationsBtn" class="btn btn-secondary btn-sm"><i data-lucide="arrow-up-down"></i> <span data-i18n="book_swap">Swap Locations</span></button>
+              </div>
+
+              <div class="form-group location-picker-wrap" style="margin-bottom:4px;">
+                <label for="destinationInput" class="form-label" data-i18n="book_destination">Destination</label>
+                <input type="text" id="destinationInput" class="form-control" placeholder="Search destination or click map" autocomplete="off">
+                <div id="destinationDropdown" class="suggestions-dropdown hidden"></div>
+              </div>
+              <span class="form-hint">Tip: You can also click anywhere on the Bengaluru map to pin a location.</span>
+            </section>
+
+            <!-- Step 2: 7 Vehicle Categories -->
+            <section class="card card-compact">
+              <h2 style="font-size:17px;margin-bottom:12px;" data-i18n="book_step_category">2. Choose Vehicle Category</h2>
+              <div id="categoryList" class="category-list">
+                <div class="form-hint">Select pickup and destination to load estimated fares for all 7 categories.</div>
+              </div>
+            </section>
+
+            <!-- Step 3: Fare Breakdown & Promo -->
+            <section class="card card-compact">
+              <h2 style="font-size:17px;margin-bottom:12px;" data-i18n="book_step_fare">3. Fare Breakdown &amp; Promo</h2>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <input type="text" id="promoInput" class="form-control" placeholder="Promo code (e.g. WAYON10, FIRST20, RIDE50)">
+                <button type="button" id="applyPromoBtn" class="btn btn-secondary" data-i18n="book_apply_promo">Apply</button>
+              </div>
+              <div id="promoFeedback" class="form-hint" style="margin-bottom:10px;"></div>
+              <div id="fareBreakdownBox" class="fare-breakdown-box">
+                <span class="form-hint">Fare estimate will appear here.</span>
+              </div>
+            </section>
+
+            <!-- Step 4: Payment Method & Confirm -->
+            <section class="card card-compact">
+              <h2 style="font-size:17px;margin-bottom:12px;" data-i18n="book_step_payment">4. Payment Method</h2>
+              <div class="payment-methods-grid" style="margin-bottom:14px;">
+                <button type="button" class="pay-method-btn selected" data-payment-choice="UPI">
+                  <i data-lucide="smartphone"></i><span>Demo UPI</span>
+                </button>
+                <button type="button" class="pay-method-btn" data-payment-choice="WALLET">
+                  <i data-lucide="wallet"></i><span>WAYON Wallet</span>
+                </button>
+                <button type="button" class="pay-method-btn" data-payment-choice="CASH">
+                  <i data-lucide="banknote"></i><span>Cash</span>
+                </button>
+              </div>
+              <button type="button" id="confirmBookingBtn" class="btn btn-primary btn-lg" style="width:100%;" data-i18n="book_confirm">Confirm Booking</button>
+              <p class="form-hint" style="margin-top:8px;text-align:center;">Demo dispatch assigns a seeded driver from MySQL. No real fleet or real money is involved.</p>
+            </section>
+          </div>
+
+          <div id="trackingPanel" class="hidden"></div>
+        </div>
+
+        <!-- Right Panel: Interactive Leaflet Map + Offline Fallback -->
+        <aside class="card map-card">
+          <div id="bookingMap" class="map-canvas"></div>
+          <div class="map-status-strip">
+            <span id="mapStatusText">Interactive OpenStreetMap · Bengaluru Corridor</span>
+            <span class="badge badge-neutral">Simulated Demo View</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/fare.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

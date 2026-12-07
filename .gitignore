@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+*.env
+.env.*
+
+# Java / Maven
+backend/target/
+*.jar
+*.war
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local Test Data
+wayon-mysql-test/
+node_modules/

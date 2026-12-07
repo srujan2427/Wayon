@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <rect width="560" height="400" rx="24" fill="#FFF0E5"/>
+  <!-- Subtle city grid lines -->
+  <path d="M40 90H520M40 180H520M40 270H520M140 30V370M280 30V370M420 30V370" stroke="#F5DFCE" stroke-width="1.2"/>
+  <!-- Route path -->
+  <path d="M96 290 C150 290, 175 180, 250 180 C325 180, 355 110, 455 110" stroke="#F07832" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- Pickup Pin -->
+  <circle cx="96" cy="290" r="14" fill="#FFFFFF" stroke="#F07832" stroke-width="4"/>
+  <circle cx="96" cy="290" r="5" fill="#F07832"/>
+  <rect x="52" y="314" width="112" height="28" rx="8" fill="#FFFFFF" stroke="#EAE7E3"/>
+  <text x="108" y="332" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#252525">Indiranagar</text>
+  <!-- Destination Pin -->
+  <path d="M455 74 C443 74 434 83 434 95 C434 111 455 128 455 128 C455 128 476 111 476 95 C476 83 467 74 455 74Z" fill="#D95F20"/>
+  <circle cx="455" cy="95" r="7" fill="#FFFFFF"/>
+  <rect x="394" y="136" width="122" height="28" rx="8" fill="#FFFFFF" stroke="#EAE7E3"/>
+  <text x="455" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#252525">MG Road Metro</text>
+  <!-- Stylized Modern Sedan -->
+  <g transform="translate(175, 196)">
+    <ellipse cx="110" cy="84" rx="92" ry="10" fill="#E9D3C2"/>
+    <path d="M22 58 C22 44 34 38 48 36 L78 16 C88 10 104 8 134 8 C164 8 182 18 194 34 L212 38 C220 40 224 48 224 58 L224 68 C224 72 220 75 215 75 L25 75 C21 75 18 72 18 68 Z" fill="#FFFFFF" stroke="#252525" stroke-width="2.5"/>
+    <path d="M84 18 L156 18 C166 18 174 24 182 36 L64 36 Z" fill="#FFF0E5" stroke="#252525" stroke-width="2"/>
+    <line x1="122" y1="18" x2="122" y2="36" stroke="#252525" stroke-width="2"/>
+    <rect x="18" y="47" width="206" height="8" rx="4" fill="#F07832"/>
+    <!-- Wheels -->
+    <circle cx="64" cy="75" r="16" fill="#252525"/>
+    <circle cx="64" cy="75" r="7" fill="#F8F8F6"/>
+    <circle cx="176" cy="75" r="16" fill="#252525"/>
+    <circle cx="176" cy="75" r="7" fill="#F8F8F6"/>
+  </g>
+  <!-- Floating Fare Card -->
+  <rect x="34" y="42" width="184" height="72" rx="14" fill="#FFFFFF" stroke="#EAE7E3"/>
+  <text x="50" y="66" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#777777">WAYON SEDAN · 4 MIN</text>
+  <text x="50" y="92" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700" fill="#252525">Rs 184.00</text>
+  <rect x="150" y="76" width="54" height="22" rx="6" fill="#FFF0E5"/>
+  <text x="177" y="91" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#D95F20">ESTIMATE</text>
+</svg>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — WAYON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/wayon-logo.svg" alt="WAYON" class="brand-logo">
+      </a>
+      <nav id="navLinks" class="nav-links"></nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="navActions" class="nav-actions"></div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="container">
+      <div class="page-top-bar">
+        <div>
+          <span class="form-hint" id="currentDateLabel">Loading date...</span>
+          <h1 class="page-title"><span data-i18n="dash_welcome">Welcome back</span>, <span id="userNameHeading">Rider</span></h1>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="safety.html" class="btn btn-danger-outline"><i data-lucide="shield-alert"></i> <span data-i18n="dash_safety_shortcut">Safety Centre</span></a>
+          <a href="booking.html" class="btn btn-primary"><i data-lucide="plus"></i> <span data-i18n="nav_book">Book Ride</span></a>
+        </div>
+      </div>
+
+      <div id="dashboardAlert" class="alert hidden"></div>
+
+      <!-- Key Metrics -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="dash_wallet_balance">Wallet Balance</div>
+            <div class="stat-value" id="statWallet">Rs 0.00</div>
+          </div>
+          <div class="icon-box" style="margin:0;"><i data-lucide="wallet"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="dash_reward_points">Reward Points</div>
+            <div class="stat-value" id="statPoints">0 pts</div>
+          </div>
+          <div class="icon-box" style="margin:0;"><i data-lucide="award"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="dash_total_rides">Total Rides</div>
+            <div class="stat-value" id="statTotalRides">0</div>
+          </div>
+          <div class="icon-box" style="margin:0;"><i data-lucide="car"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="dash_active_rides">Active Rides</div>
+            <div class="stat-value" id="statActiveRides">0</div>
+          </div>
+          <div class="icon-box" style="margin:0;"><i data-lucide="navigation"></i></div>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <!-- Left Column: Quick Book + Recent Rides -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <section class="card">
+            <h2 style="font-size:20px;margin-bottom:14px;" data-i18n="dash_quick_book">Quick Book Ride</h2>
+            <form id="quickBookForm">
+              <div class="form-group">
+                <label for="quickPickup" class="form-label" data-i18n="book_pickup">Pickup Location</label>
+                <select id="quickPickup" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="quickDestination" class="form-label" data-i18n="book_destination">Destination</label>
+                <select id="quickDestination" class="form-control" required></select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Check Fares &amp; Categories</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h2 style="font-size:20px;" data-i18n="dash_recent_rides">Recent Rides</h2>
+              <a href="rides.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div id="recentRidesList" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Promos & Quick Links -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h2 style="font-size:20px;" data-i18n="dash_promos">Promotional Offers</h2>
+              <a href="wallet.html" class="btn btn-soft btn-sm">Wallet &amp; Rewards</a>
+            </div>
+            <div id="dashboardPromosList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </section>
+
+          <section class="card">
+            <h3 style="font-size:18px;margin-bottom:10px;">Quick Shortcuts</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <a href="wallet.html" class="btn btn-secondary">Add Demo Money</a>
+              <a href="rides.html" class="btn btn-secondary">Download Receipts</a>
+              <a href="safety.html" class="btn btn-secondary">Trusted Contacts</a>
+              <a href="profile.html" class="btn btn-secondary">Language &amp; Profile</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
